@@ -153,7 +153,7 @@
                 content.insertAdjacentHTML('beforeend', `<div class="grid">
     ${fieldHTML('zenRateFX', 'Annual ZEN-rate currency conversions (€)', 0, 'Combine exchanges ordered directly in ZEN and card purchases in ZEN-supported currencies.', 'number', '10')}
     ${fieldHTML('unsupportedCardFX', 'Annual card purchases in currencies unsupported by ZEN (€)', 0, 'These purchases use Mastercard conversion and the plan-specific Mastercard markup.', 'number', '10')}
-    </div><div class="notice">ZEN-rate conversions (customer-ordered plus ZEN-supported card purchases) share these monthly tiers: Good has €1,000 free, then 0.50%; Better has €3,000 free, then 0.25%; Best and Zen are 0%. The 0.40% out-of-market-hours surcharge applies to this combined volume on Good and Better. Unsupported card currencies use Mastercard conversion with plan markups of 0.50%, 0.25%, 0.10%, and 0%.</div>`);
+    </div><div class="notice">On weekdays, ZEN-rate conversions (customer-ordered plus ZEN-supported card purchases) share these monthly free limits: Good has €1,400, then 0.50%; Better has €4,000, then 0.25%; Best and Zen are 0%. The 0.40% out-of-market-hours surcharge applies to this combined volume on Good and Better. Unsupported card currencies use Mastercard conversion with plan markups of 0.50%, 0.25%, 0.10%, and 0%.</div>`);
             } else if (cat === 'Cash withdrawal allowance') {
                 content.insertAdjacentHTML('beforeend', `<div class="grid">${fieldHTML('atmMonthly', 'Typical cash withdrawals per month (€)', 0, 'This monthly amount is repeated for the selected calculation period. External ATM surcharges are excluded.', 'number', '10')}</div><div class="notice">Good: 1.75% of all withdrawals. Better: free up to €200/month, then 1.75%. Best: free up to €800/month, then 1.75%. Zen: free up to €1,600/month, then 1.75%.</div>`);
             } else if (cat === 'Account maintenance') {
@@ -207,7 +207,7 @@
         });
         const zenRateVolume = amountScaled('zenRateFX');
         costs.forEach((c, i) => {
-            let thresh = [1000, 3000, Infinity, Infinity][i];
+            let thresh = [1400, 4000, Infinity, Infinity][i];
             let rate = [.005, .0025, 0, 0][i];
             c.fx += Math.max(0, zenRateVolume / months - thresh) * rate * months;
         });
@@ -273,7 +273,7 @@
         ['Physical card order', '€9.99', 'First free; next €9.99', 'First free; next €9.99', 'First free; next €9.99'],
         ['Virtual cards free limit', 'First free', 'Up to 3 free', 'Up to 6 free', 'Up to 9 free'],
         ['ATM withdrawal free limit', 'None', '€200/month', '€800/month', '€1,600/month'],
-        ['Manual FX no-markup threshold', '€1,000/month', '€3,000/month', 'Unlimited', 'Unlimited'],
+        ['Manual FX no-markup threshold', '€1,400/month on weekdays', '€4,000/month on weekdays', 'Unlimited', 'Unlimited'],
         ['Account commitment', 'No commitment', 'Cancel anytime, monthly billing', '3-month minimum, then monthly', '3-month minimum, then monthly'],
         ['Account opening', 'Free', 'Free', 'Free', 'Free'],
         ['Multi-currency account / IBAN', 'Available', 'Available', 'Available', 'Available'],
